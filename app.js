@@ -72,16 +72,16 @@ function lsSet(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch 
 
 /* ---------- Questions par défaut (modifiables, génériques) ---------- */
 const DEFAULT_QUESTIONS = [
-  { q: "Quelle est ta couleur préférée ?", options: ["Rose", "Bleu", "Vert", "Jaune"], correct: 0 },
-  { q: "Quel est ton plat préféré ?", options: ["Pizza", "Burger", "Sushi", "Pâtes"], correct: 0 },
-  { q: "Quel est ton animal préféré ?", options: ["Chien", "Chat", "Lapin", "Oiseau"], correct: 0 },
-  { q: "Quel temps tu préfères ?", options: ["Ensoleillé", "Pluvieux", "Neigeux", "Venteux"], correct: 0 },
-  { q: "Comment tu te détends après une longue journée ?", options: ["Écouter de la musique", "Jouer aux jeux vidéo", "Regarder une série", "Sortir avec des amis"], correct: 0 },
-  { q: "Tu préfères… ?", options: ["La plage", "La montagne", "La ville", "La campagne"], correct: 0 },
-  { q: "Quel genre de film tu préfères ?", options: ["Comédie", "Action", "Romance", "Horreur"], correct: 0 },
-  { q: "Quelle est ton activité préférée ?", options: ["Danser", "Chanter", "Faire du sport", "Lire"], correct: 0 },
-  { q: "Qu'est-ce que tu collectionnes ?", options: ["Sneakers", "Montres", "Casquettes", "Parfums"], correct: 0 },
-  { q: "Comment tu gères une mauvaise journée ?", options: ["J'écoute de la musique", "Je joue", "Je dors", "J'en parle à un ami"], correct: 0 }
+  { q: "À quel moment de la journée es-tu le plus actif ?", options: ["Le matin", "L'après-midi", "Le soir", "La nuit"], correct: 0 },
+  { q: "Ta soirée idéale, c'est…", options: ["Un film à la maison", "Une sortie entre amis", "Un dîner au restaurant", "Une fête"], correct: 0 },
+  { q: "Quel super-pouvoir aimerais-tu avoir ?", options: ["Voler", "Lire dans les pensées", "Être invisible", "Voyager dans le temps"], correct: 0 },
+  { q: "Où aimerais-tu voyager ?", options: ["Paris", "New York", "Dubaï", "Les Caraïbes"], correct: 0 },
+  { q: "Quand tu es très content, tu…", options: ["Tu danses", "Tu cries de joie", "Tu souris sans rien dire", "Tu appelles tes amis"], correct: 0 },
+  { q: "Qu'est-ce qui te fait le plus rire ?", options: ["Une bonne blague", "Une vidéo drôle", "Un ami", "Un souvenir"], correct: 0 },
+  { q: "Ton plus grand rêve, c'est…", options: ["Devenir célèbre", "Voyager dans le monde", "Avoir une grande maison", "Créer ton entreprise"], correct: 0 },
+  { q: "Si ta maison prenait feu, tu sauverais d'abord…", options: ["Ton téléphone", "Tes photos", "Ton animal", "Ton ordinateur"], correct: 0 },
+  { q: "Quelle musique tu écoutes quand tu es triste ?", options: ["Kompa", "Rap", "R&B", "Gospel"], correct: 0 },
+  { q: "Ce que tes amis disent le plus souvent de toi…", options: ["Tu es drôle", "Tu es généreux", "Tu es têtu", "Tu es calme"], correct: 0 }
 ];
 
 /* ---------- Vues ---------- */
