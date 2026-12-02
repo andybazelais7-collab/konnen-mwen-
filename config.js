@@ -23,6 +23,6 @@
    ========================================================================== */
 
 const CONFIG = {
-  SUPABASE_URL: "",
-  SUPABASE_ANON_KEY: ""
+  SUPABASE_URL: "https://dnxavchrhxbqwhrvphoh.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_7_QAr9DcyziDwwFkjv-dHw_V4lo4FI7"
 };
