@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Konnen Mwen — Crée ton quiz, découvre qui te connaît le mieux</title>
+<meta name="description" content="Konnen Mwen : crée ton quiz en 1 minute, partage-le sur WhatsApp et découvre qui te connaît vraiment.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Konnen Mwen — Crée ton quiz, découvre qui te connaît le mieux">
+<meta property="og:description" content="10 questions sur toi. Tes amis devinent tes réponses et découvrent leur score.">
+<meta property="og:image" content="og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="og-image.jpg">
+<link rel="icon" href="og-image.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+  <div id="demoBanner" class="demo-banner" hidden>Mode démo — les quiz sont enregistrés seulement sur cet appareil</div>
+
+  <!-- ============ VUE : ACCUEIL ============ -->
+  <section class="view" id="view-home">
+    <header class="hero">
+      <div class="emblem" aria-hidden="true">?</div>
+      <h1>Konnen <span class="gold">Mwen</span></h1>
+      <p class="tagline">Crée ton quiz, découvre qui te connaît le mieux.</p>
+    </header>
+    <div class="card">
+      <button class="btn" id="btnGoCreate">Créer mon quiz</button>
+      <p class="or">— ou —</p>
+      <label for="playCode">Jouer à un quiz</label>
+      <p class="sub">Colle le lien ou le code d'un quiz qu'on t'a partagé.</p>
+      <div class="row">
+        <input id="playCode" type="text" placeholder="Ex. k7x2p9qm ou https://…?q=k7x2p9qm" autocomplete="off">
+        <button class="btn small" id="btnGoPlay">Jouer</button>
+      </div>
+      <div class="msg" id="homeMsg"></div>
+    </div>
+    <div class="card">
+      <h2>Comment ça marche</h2>
+      <div class="step"><div class="num">1</div><div><h3>Crée ton quiz</h3><p>10 questions sur toi, 4 réponses chacune — tu choisis la bonne.</p></div></div>
+      <div class="step"><div class="num">2</div><div><h3>Partage ton lien</h3><p>Envoie-le sur WhatsApp, Instagram, Snapchat…</p></div></div>
+      <div class="step"><div class="num">3</div><div><h3>Découvre qui te connaît</h3><p>Tes amis jouent, leur score s'affiche dans ton Top 10.</p></div></div>
+    </div>
+  </section>
+
+  <!-- ============ VUE : CRÉER ============ -->
+  <section class="view" id="view-create" hidden>
+    <header class="hero small-hero">
+      <div class="emblem small" aria-hidden="true">?</div>
+      <h1>Crée <span class="gold">ton quiz</span></h1>
+      <p class="tagline">10 questions sur toi, en 1 minute.</p>
+    </header>
+
+    <div class="card">
+      <h2>Étape 1 — C'est qui, le quiz ?</h2>
+      <label for="creatorName">Ton prénom</label>
+      <input id="creatorName" type="text" placeholder="Ex. Lya" maxlength="30" autocomplete="given-name">
+      <p class="sub">Le quiz s'appellera « Tu connais vraiment <span id="creatorPreview">…</span> ? »</p>
+    </div>
+
+    <div class="card">
+      <h2>Étape 2 — Tes 10 questions</h2>
+      <p class="sub">Modifie les questions et les réponses comme tu veux. Coche la bonne réponse de chaque question (le rond doré).</p>
+      <div id="questionList"></div>
+    </div>
+
+    <div class="card">
+      <h2>Étape 3 — Publier</h2>
+      <button class="btn" id="btnPublish">Publier mon quiz</button>
+      <div class="msg" id="createMsg"></div>
+    </div>
+
+    <div class="card" id="publishDone" hidden>
+      <h2>Ton quiz est prêt !</h2>
+      <p class="sub">Partage ce lien : tes amis pourront jouer et apparaître dans ton Top 10.</p>
+      <div class="linkbox" id="shareLinkBox"></div>
+      <div class="btns">
+        <button class="btn" id="btnCopyLink">Copier le lien</button>
+        <a class="btn wa" id="btnShareWa" href="#" target="_blank" rel="noopener">Partager sur WhatsApp</a>
+      </div>
+      <button class="btn ghost" id="btnPlayMine">Jouer à mon quiz</button>
+      <p class="small" id="demoNote" hidden>Mode démo : ce lien ne marche que sur cet appareil. Configure Supabase dans config.js pour le partager avec tout le monde.</p>
+    </div>
+
+    <button class="btn ghost" id="btnBackHome1">← Retour à l'accueil</button>
+  </section>
+
+  <!-- ============ VUE : JOUER ============ -->
+  <section class="view" id="view-play" hidden>
+    <div id="playLoading" class="card center"><p class="sub">Chargement du quiz…</p></div>
+    <div id="playError" class="card" hidden>
+      <h2>Quiz introuvable</h2>
+      <p class="sub">Ce lien ne correspond à aucun quiz. Vérifie le lien ou le code, puis réessaie.</p>
+      <button class="btn" id="btnBackHome2">Retour à l'accueil</button>
+    </div>
+
+    <div id="playStart" hidden>
+      <header class="hero small-hero">
+        <div class="emblem small" aria-hidden="true">?</div>
+        <h1 id="playTitle">Tu connais vraiment … ?</h1>
+        <p class="tagline" id="playDesc"></p>
+        <p class="sub">10 questions · 1 minute</p>
+      </header>
+      <div class="card">
+        <label for="playerName">Ton prénom</label>
+        <input id="playerName" type="text" placeholder="Ex. Andy" maxlength="30" autocomplete="given-name">
+        <button class="btn" id="btnStartQuiz" disabled>C'est parti</button>
+      </div>
+      <button class="btn ghost" id="btnBackHome3">← Retour à l'accueil</button>
+    </div>
+
+    <div id="playQuiz" hidden>
+      <div class="progress-top"><span id="qCounter">Question 1 sur 10</span><span id="qScore">Score : 0</span></div>
+      <div class="bar"><div class="bar-fill" id="qBar"></div></div>
+      <div class="card">
+        <h2 id="qText"></h2>
+        <div id="qOptions" class="options"></div>
+        <button class="btn" id="btnNext" disabled>Question suivante</button>
+      </div>
+    </div>
+
+    <div id="playResult" hidden>
+      <div class="card center">
+        <div class="score-ring"><span id="finalScore">0/10</span></div>
+        <h2 id="finalMsg"></h2>
+        <p class="sub" id="finalSub"></p>
+      </div>
+      <div class="card">
+        <h2>Top 10 — <span id="topQuizName"></span></h2>
+        <div id="topList"></div>
+      </div>
+      <div class="card">
+        <h2>Partage ton score</h2>
+        <div class="share-grid" id="shareGrid"></div>
+        <button class="btn ghost" id="btnReplay">Rejouer</button>
+        <button class="btn ghost" id="btnCreateOwn">Créer mon propre quiz</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <footer>
+    <p><b>Konnen Mwen</b> — par <b>ANDY SWIFTT</b></p>
+    <p>© ANDY SWIFTT LLC · Tous droits réservés</p>
+  </footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
