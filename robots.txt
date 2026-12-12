@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://konnen-mwen.vercel.app/sitemap.xml
+Sitemap: https://quiz.andyswiftt.online/sitemap.xml
